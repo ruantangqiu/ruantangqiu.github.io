@@ -21,3 +21,14 @@
 {{- with .OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
 {{- end }}
+
+{{- /* 访问统计：Umami（cloud 版或自建均可；未填 websiteId 时不输出任何脚本） */ -}}
+{{- with site.Params.analytics }}
+{{- with .umami }}
+{{- if .websiteId }}
+<script defer src="{{ .scriptUrl | default "https://cloud.umami.is/script.js" }}"
+  data-website-id="{{ .websiteId }}"
+  {{- with .domains }} data-domains="{{ . }}"{{ end }}></script>
+{{- end }}
+{{- end }}
+{{- end }}

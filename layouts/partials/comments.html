@@ -1,0 +1,64 @@
+{{- /*
+  Giscus 评论（基于 GitHub Discussions，无需数据库）
+  配置见 hugo.yaml → params.giscus；未配置 repoId / categoryId 时整块不渲染。
+  暗色适配：监听 body 的 class 变化，用 postMessage 同步 giscus iframe 的主题。
+*/ -}}
+{{- with site.Params.giscus }}
+{{- if and .repoId .categoryId }}
+<section class="comments" id="comments">
+  <h2 class="comments__title">评论 · Discussion</h2>
+
+  <script src="https://giscus.app/client.js"
+    data-repo="{{ .repo }}"
+    data-repo-id="{{ .repoId }}"
+    data-category="{{ .category }}"
+    data-category-id="{{ .categoryId }}"
+    data-mapping="{{ .mapping | default "pathname" }}"
+    data-strict="{{ .strict | default 0 }}"
+    data-reactions-enabled="{{ .reactionsEnabled | default 1 }}"
+    data-emit-metadata="{{ .emitMetadata | default 0 }}"
+    data-input-position="{{ .inputPosition | default "top" }}"
+    data-theme="{{ .theme | default "preferred_color_scheme" }}"
+    data-lang="{{ .lang | default "zh-CN" }}"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async>
+  </script>
+
+  <script>
+    (function () {
+      function isDark() {
+        return document.body.classList.contains("dark");
+      }
+      function sync() {
+        var frame = document.querySelector("iframe.giscus-frame");
+        if (!frame || !frame.contentWindow) return;
+        frame.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: isDark() ? "dark" : "light" } } },
+          "https://giscus.app"
+        );
+      }
+      // 站内明暗切换
+      new MutationObserver(sync).observe(document.body, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+      // iframe 首次注入后同步一次真实主题，避免与系统主题不一致
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries += 1;
+        if (document.querySelector("iframe.giscus-frame")) {
+          sync();
+          clearInterval(timer);
+        } else if (tries > 40) {
+          clearInterval(timer);
+        }
+      }, 400);
+      window.addEventListener("message", function (e) {
+        if (e.origin === "https://giscus.app" && e.data && e.data.giscus) sync();
+      });
+    })();
+  </script>
+</section>
+{{- end }}
+{{- end }}

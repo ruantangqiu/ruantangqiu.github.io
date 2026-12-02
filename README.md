@@ -287,7 +287,56 @@ push → 安装 Hugo → hugo --minify → 上传 artifact → deploy-pages
 
 ---
 
-## 八、常见问题
+## 八、评论区（Giscus）
+
+基于 GitHub Discussions，无后端、无数据库、无追踪。
+
+1. **装 App**：打开 <https://github.com/apps/giscus/installations/new>，选择本仓库安装（只授予 Discussions 读写权限）
+2. **改开关**：`hugo.yaml` 里把 `params.comments: false` 改成 `true`
+3. **推送**：`git push` 后文章底部出现评论区
+
+仓库 ID、分类 ID 已经写好（分类用的是 `Announcements`，只有维护者能发起讨论，避免垃圾话题）。
+单篇文章想关闭评论，在 front matter 加 `comments: false` 即可。
+
+> 原理：`layouts/partials/comments.html` 里用 `params.giscus` 渲染官方 client.js，
+> 并监听 `body` 的 class 变化，通过 `postMessage` 让评论框跟随站点的明暗主题切换。
+
+## 九、访问统计（Umami）
+
+1. 在 [Umami Cloud](https://cloud.umami.is)（或自建实例）添加站点，拿到 Website ID
+2. 填进 `hugo.yaml`：
+
+```yaml
+params:
+  analytics:
+    umami:
+      websiteId: "3f9a1c2e-xxxx-xxxx-xxxx-xxxxxxxx"
+      scriptUrl: "https://cloud.umami.is/script.js"   # 自建改自己的地址
+      domains: "yourdomain.com"                        # 可选
+```
+
+`websiteId` 为空时不会输出任何脚本，本地预览也不会产生统计请求。
+
+## 十、绑定自定义域名
+
+1. 在 `static/` 下新建 `CNAME` 文件，内容只有一行域名：
+
+```text
+blog.example.com
+```
+
+2. 域名服务商处添加记录：
+
+| 类型 | 主机记录 | 记录值 |
+|---|---|---|
+| CNAME | `blog` | `你的用户名.github.io` |
+
+（根域名 `example.com` 需用 A 记录指向 GitHub Pages 的四个 IP，或用服务商的 CNAME 拉平）
+
+3. 推送后回到仓库 **Settings → Pages**，填 Custom domain 并勾选 **Enforce HTTPS**。
+   证书签发通常几分钟，最长 24 小时。
+
+## 十一、常见问题
 
 **Q：`hugo` 命令找不到？**
 装完必须**重开终端**，Path 才会生效。

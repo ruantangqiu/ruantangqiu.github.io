@@ -136,7 +136,32 @@ params:
   hideSummary: false
   showtoc: true
   tocopen: false
+
+  # ---------- 评论：Giscus（基于 GitHub Discussions，无后端、无数据库）----------
+  # 首次启用需把 giscus App 装到仓库：https://github.com/apps/giscus/installations/new
+  # 装好之后把下面 comments 改成 true，文章底部即出现评论区。
+  # 单篇文章想关掉评论，在 front matter 里写 comments: false。
   comments: false
+  giscus:
+    repo: "ruantangqiu/ruantangqiu.github.io"
+    repoId: "R_kgDOWDvEIQ"
+    category: "Announcements"
+    categoryId: "DIC_kwDOWDvEIc4DMdMJ"
+    mapping: "pathname"          # 按路径匹配 discussion，改标题不会丢评论
+    strict: 0
+    reactionsEnabled: 1
+    emitMetadata: 0
+    inputPosition: "top"
+    theme: "preferred_color_scheme"
+    lang: "zh-CN"
+
+  # ---------- 访问统计：Umami ----------
+  # websiteId 留空则不输出任何脚本（本地预览也不会有统计请求）
+  analytics:
+    umami:
+      websiteId: ""                                        # 例：3f9a1c2e-xxxx-xxxx
+      scriptUrl: "https://cloud.umami.is/script.js"         # 自建 Umami 改你自己的地址
+      domains: ""                                          # 可选：只统计指定域名
   ShowFullTextinRSS: false
 
   # 首页名片模式
