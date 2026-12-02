@@ -7,6 +7,9 @@ resources/
 .tools/
 *.zip
 
+# 工作区内部数据（不会被发布）
+.workbuddy/
+
 # 系统与编辑器
 .DS_Store
 Thumbs.db
