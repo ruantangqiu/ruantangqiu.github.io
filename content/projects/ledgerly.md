@@ -12,7 +12,7 @@ tech:
   - Dart
   - SQLite
   - Python
-source: "https://github.com/yourname/ledgerly"
+source: "https://github.com/ruantangqiu/ledgerly"
 status: "维护中"
 featured: false
 tags: ["Flutter", "效率工具"]

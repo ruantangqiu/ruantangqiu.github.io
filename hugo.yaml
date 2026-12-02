@@ -1,13 +1,13 @@
 # =============================================================================
 #  个人网站 · Hugo + PaperMod
-#  说明：所有需要你替换的地方都用 yourname / 陈予安 标注，全局搜索即可改完。
+#  说明：所有需要你替换的地方都用 ruantangqiu / 陈予安 标注，全局搜索即可改完。
 # =============================================================================
 
 # ---------- 基础信息 ----------
-# 用户主页仓库（yourname.github.io）用根路径 "/"；
-# 项目主页仓库（yourname/xxx）则写成 "https://yourname.github.io/xxx/"
+# 用户主页仓库（ruantangqiu.github.io）用根路径 "/"；
+# 项目主页仓库（ruantangqiu/xxx）则写成 "https://ruantangqiu.github.io/xxx/"
 # CI 会用 --baseURL 覆盖，本地预览不受影响。
-baseURL: "https://yourname.github.io/"
+baseURL: "https://ruantangqiu.github.io/"
 languageCode: "zh-cn"
 defaultContentLanguage: "zh"
 title: "陈予安 · Dev Portfolio"
@@ -160,23 +160,23 @@ params:
   socialIcons:
     - name: github
       title: GitHub
-      url: "https://github.com/yourname"
+      url: "https://github.com/ruantangqiu"
     - name: x
       title: X / Twitter
-      url: "https://x.com/yourname"
+      url: "https://x.com/ruantangqiu"
     - name: linkedin
       title: LinkedIn
-      url: "https://www.linkedin.com/in/yourname"
+      url: "https://www.linkedin.com/in/ruantangqiu"
     - name: email
       title: 邮箱
-      url: "mailto:hi@yourname.dev"
+      url: "mailto:ruantangqiu@users.noreply.github.com"
     - name: rss
       title: RSS
       url: "/index.xml"
 
   # 用于 Twitter Card 的站点账号（不是图标列表，两者独立）
   social:
-    twitter: "@yourname"
+    twitter: "@ruantangqiu"
 
   # 文章封面（列表页保持纯文字，阅读页才展示大图）
   cover:
@@ -198,13 +198,13 @@ params:
   schema:
     publisherType: "Person"
     sameAs:
-      - "https://github.com/yourname"
-      - "https://x.com/yourname"
-      - "https://www.linkedin.com/in/yourname"
+      - "https://github.com/ruantangqiu"
+      - "https://x.com/ruantangqiu"
+      - "https://www.linkedin.com/in/ruantangqiu"
 
   # 文章底部“编辑此页”
   editPost:
-    URL: "https://github.com/yourname/yourname.github.io/edit/main/content"
+    URL: "https://github.com/ruantangqiu/ruantangqiu.github.io/edit/main/content"
     Text: "在 GitHub 上改进此页"
     appendFilePath: true
 
@@ -229,4 +229,4 @@ params:
   # 页脚
   footer:
     hideCopyright: false
-    text: "[RSS](/index.xml) · [站点源码](https://github.com/yourname/yourname.github.io)"
+    text: "[RSS](/index.xml) · [站点源码](https://github.com/ruantangqiu/ruantangqiu.github.io)"

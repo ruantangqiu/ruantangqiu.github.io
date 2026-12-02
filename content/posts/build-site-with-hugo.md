@@ -65,8 +65,8 @@ Hugo 里 `_index.md` 表示「这个目录本身是一个页面」，普通的 `
 
 本地跑 `hugo server` 一切正常，部署到 GitHub Pages 后 CSS 全丢——十有八九是 `baseURL` 写错了。
 
-- 用户主页仓库（`yourname.github.io`）：`https://yourname.github.io/`
-- 项目主页仓库（`yourname/blog`）：`https://yourname.github.io/blog/`
+- 用户主页仓库（`ruantangqiu.github.io`）：`https://ruantangqiu.github.io/`
+- 项目主页仓库（`ruantangqiu/blog`）：`https://ruantangqiu.github.io/blog/`
 
 末尾的斜杠不能省，子路径也不能省，否则 `absURL` 拼出来的链接会少一级。
 
@@ -81,7 +81,7 @@ hugo server -D --navigateToChanged
 `-D` 显示草稿，`--navigateToChanged` 在保存文件后自动跳转到改动页面，写长文时很省事。
 
 部署交给 GitHub Actions，推送到 `main` 就自动构建发布，不用本地留 `public/` 目录。
-具体配置我写在了[项目的 README](https://github.com/yourname/yourname.github.io) 里。
+具体配置我写在了[项目的 README](https://github.com/ruantangqiu/ruantangqiu.github.io) 里。
 
 ## 小结
 

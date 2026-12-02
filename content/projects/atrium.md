@@ -13,8 +13,8 @@ tech:
   - MDX
   - Cloudflare Workers
   - SQLite
-source: "https://github.com/yourname/atrium"
-demo: "https://atrium-demo.yourname.dev"
+source: "https://github.com/ruantangqiu/atrium"
+demo: "https://atrium-demo.ruantangqiu.dev"
 status: "活跃维护"
 featured: true
 tags: ["TypeScript", "文档工程"]

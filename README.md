@@ -283,7 +283,7 @@ push → 安装 Hugo → hugo --minify → 上传 artifact → deploy-pages
 4. `static/images/`：头像、封面
 5. `assets/css/extended/custom.css`：主色 `--accent`（浅色/深色两处）
 
-全局搜索 `yourname` 和 `陈予安`，可以一次性定位所有待替换内容。
+全局搜索 `ruantangqiu` 和 `陈予安`，可以一次性定位所有待替换内容。
 
 ---
 

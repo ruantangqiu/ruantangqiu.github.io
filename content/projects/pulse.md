@@ -13,8 +13,8 @@ tech:
   - React
   - PostgreSQL
   - Docker
-source: "https://github.com/yourname/pulse"
-demo: "https://pulse-demo.yourname.dev"
+source: "https://github.com/ruantangqiu/pulse"
+demo: "https://pulse-demo.ruantangqiu.dev"
 status: "活跃维护"
 featured: true
 tags: ["Go", "可观测性", "开源"]

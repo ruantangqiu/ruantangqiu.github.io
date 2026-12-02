@@ -116,21 +116,21 @@ comments: false
 ## 找到我
 
 <div class="social-grid">
-  <a class="social-item" href="https://github.com/yourname" target="_blank" rel="noopener">
+  <a class="social-item" href="https://github.com/ruantangqiu" target="_blank" rel="noopener">
     <span class="social-item__label">GitHub</span>
-    <span class="social-item__value">@yourname</span>
+    <span class="social-item__value">@ruantangqiu</span>
   </a>
-  <a class="social-item" href="https://x.com/yourname" target="_blank" rel="noopener">
+  <a class="social-item" href="https://x.com/ruantangqiu" target="_blank" rel="noopener">
     <span class="social-item__label">X / Twitter</span>
-    <span class="social-item__value">@yourname</span>
+    <span class="social-item__value">@ruantangqiu</span>
   </a>
-  <a class="social-item" href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener">
+  <a class="social-item" href="https://www.linkedin.com/in/ruantangqiu" target="_blank" rel="noopener">
     <span class="social-item__label">LinkedIn</span>
-    <span class="social-item__value">/in/yourname</span>
+    <span class="social-item__value">/in/ruantangqiu</span>
   </a>
-  <a class="social-item" href="mailto:hi@yourname.dev">
+  <a class="social-item" href="mailto:ruantangqiu@users.noreply.github.com">
     <span class="social-item__label">邮箱</span>
-    <span class="social-item__value">hi@yourname.dev</span>
+    <span class="social-item__value">ruantangqiu@users.noreply.github.com</span>
   </a>
   <a class="social-item" href="/index.xml">
     <span class="social-item__label">RSS</span>

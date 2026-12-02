@@ -12,7 +12,7 @@ tech:
   - Clap
   - Tera
   - Cargo
-source: "https://github.com/yourname/cli-forge"
+source: "https://github.com/ruantangqiu/cli-forge"
 status: "稳定"
 featured: false
 tags: ["Rust", "开发者工具"]
