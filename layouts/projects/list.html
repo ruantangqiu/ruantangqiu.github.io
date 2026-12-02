@@ -30,10 +30,30 @@
 </div>
 {{- end }}
 
+{{- if $pages }}
 <div class="project-grid">
   {{- range $pages }}
   {{- partial "project-card.html" (dict "page" . "featured" (.Params.featured | default false)) }}
   {{- end }}
 </div>
+{{- else }}
+{{- /* 还没有项目时的空状态，避免出现空白页面 */}}
+{{- $gh := "" }}
+{{- range site.Params.socialIcons }}{{ if eq .name "github" }}{{ $gh = .url }}{{ end }}{{ end }}
+<div class="empty-state">
+  <div class="empty-state__icon" aria-hidden="true">◇</div>
+  <h2 class="empty-state__title">项目正在整理中</h2>
+  <p class="empty-state__desc">
+    不着急凑数。等把每个项目的背景、取舍和踩坑记录写清楚，再放上来。
+  </p>
+  <div class="empty-state__actions">
+    <a class="pc-btn pc-btn--primary" href="{{ "posts/" | relURL }}">先看看随笔</a>
+    <a class="pc-btn" href="{{ "about/" | relURL }}">关于我</a>
+    {{- with $gh }}
+    <a class="pc-btn" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub 上的仓库</a>
+    {{- end }}
+  </div>
+</div>
+{{- end }}
 
 {{- end }}{{/* end main */}}

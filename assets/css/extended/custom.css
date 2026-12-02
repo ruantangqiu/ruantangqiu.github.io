@@ -436,6 +436,46 @@ kbd,
   font-size: 14.5px;
 }
 
+/* 空状态：还没有项目 / 内容时的占位块 */
+.empty-state {
+  margin: 42px 0 60px;
+  padding: 46px 32px;
+  text-align: center;
+  background: var(--entry);
+  border: 1px dashed var(--tertiary);
+  border-radius: var(--radius-lg);
+}
+
+.empty-state__icon {
+  font-size: 26px;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.85;
+}
+
+.empty-state__title {
+  margin: 14px 0 8px;
+  font-size: 18px;
+  font-weight: 650;
+  color: var(--primary);
+}
+
+.empty-state__desc {
+  max-width: 26rem;
+  margin: 0 auto;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.72;
+}
+
+.empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
 /* -----------------------------------------------------------------------------
    06. 项目详情页
    -------------------------------------------------------------------------- */
@@ -986,11 +1026,20 @@ kbd,
 
 /* 表格 */
 .post-content table {
-  font-size: 14px;
+  width: 100%;
+  font-size: 13.5px;
+}
+
+.post-content table th,
+.post-content table td {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
 }
 
 .post-content table th {
   background: var(--code-bg);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 /* 引用块 */

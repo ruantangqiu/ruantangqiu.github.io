@@ -10,7 +10,7 @@
 baseURL: "https://ruantangqiu.github.io/"
 languageCode: "zh-cn"
 defaultContentLanguage: "zh"
-title: "阮唐丘 · Dev Portfolio"
+title: "阮唐丘"
 theme: "PaperMod"
 timeZone: "Asia/Shanghai"
 
@@ -103,15 +103,15 @@ menu:
 params:
   env: production
   title: "阮唐丘"
-  description: "阮唐丘的个人站点 —— 全栈开发、云原生与开源实践，记录项目与工程随笔。"
+  description: "阮唐丘的个人主页 —— 沉淀项目、记录技术随笔，分享代码与学习心得。"
   keywords:
-    - 全栈开发
-    - 云原生
-    - Golang
-    - TypeScript
+    - 个人主页
+    - 技术随笔
+    - 项目记录
+    - 学习心得
+    - 编程
     - 开源
-    - 个人网站
-    - 技术博客
+    - 开发者博客
   author: "阮唐丘"
 
   # 社交分享时的默认封面（文章未单独指定 cover 时使用）
@@ -168,7 +168,7 @@ params:
   profileMode:
     enabled: true
     title: "阮唐丘"
-    subtitle: "全栈开发者 · 云原生 / 前端工程化 / 开源爱好者\n写代码，也写代码背后的思考。"
+    subtitle: "沉淀项目 · 记录随笔\n分享代码与学习心得"
     imageUrl: "/images/avatar.png"
     imageTitle: "avatar"
     imageWidth: 160
