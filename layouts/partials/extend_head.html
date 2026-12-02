@@ -1,0 +1,23 @@
+{{- /* 全站 <head> 追加内容：色彩、站点验证、性能提示 */ -}}
+
+{{- /* 浏览器地址栏配色，随明暗主题切换 */ -}}
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1e20" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+
+{{- /* 首页预加载头像，减少首屏闪烁 */ -}}
+{{- if .IsHome }}
+{{- with site.Params.profileMode.imageUrl }}
+<link rel="preload" as="image" href="{{ . | relURL }}" fetchpriority="high">
+{{- end }}
+{{- end }}
+
+{{- /* 搜索引擎站长验证：填上自己的验证码后取消注释
+<meta name="google-site-verification" content="YOUR_GOOGLE_CODE">
+<meta name="msvalidate.01" content="YOUR_BING_CODE">
+*/ -}}
+
+{{- /* RSS 自动发现（PaperMod 已输出，这里补一个显式的，便于部分阅读器识别） */ -}}
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}

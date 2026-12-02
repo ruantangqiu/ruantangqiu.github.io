@@ -1,0 +1,27 @@
+{{- define "main" }}
+
+{{- /* 关于页：内容全部来自 content/about/_index.md，模板只负责外壳与排版 */ -}}
+<article class="post-single about-page">
+  <header class="post-header about-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="post-title">{{ .Title | default "关于我" }}</h1>
+    {{- with .Description }}
+    <div class="post-description">{{ . }}</div>
+    {{- end }}
+  </header>
+
+  {{- if .Content }}
+  <div class="post-content">
+    {{- .Content }}
+  </div>
+  {{- end }}
+
+  <footer class="post-footer about-footer">
+    <p class="about-footer__note">
+      这个页面用 Markdown 写成，你可以直接改
+      <code>content/about/_index.md</code> 替换成自己的介绍。
+    </p>
+  </footer>
+</article>
+
+{{- end }}{{/* end main */}}

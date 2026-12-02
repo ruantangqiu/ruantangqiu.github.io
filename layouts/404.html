@@ -1,0 +1,33 @@
+{{- define "main" }}
+
+{{- /* 注意：不要用 .not-found，主题在 404.css 里已占用该选择器（绝对定位 + flex） */ -}}
+<section class="page-404">
+  <p class="page-404__code">404</p>
+  <h1 class="page-404__title">这个页面走丢了</h1>
+  <p class="page-404__desc">
+    链接可能已经失效，或者我把它改名了。试试从下面几个入口重新出发。
+  </p>
+
+  <div class="page-404__actions">
+    <a class="pc-btn pc-btn--primary" href="{{ "" | relURL }}">回到首页</a>
+    <a class="pc-btn" href="{{ "projects/" | relURL }}">看看项目</a>
+    <a class="pc-btn" href="{{ "posts/" | relURL }}">读点随笔</a>
+  </div>
+
+  {{- $posts := where site.RegularPages "Type" "in" (site.Params.mainSections | default (slice "posts")) }}
+  {{- with first 5 $posts }}
+  <div class="page-404__list">
+    <h2>最近更新</h2>
+    <ul>
+      {{- range . }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+</section>
+
+{{- end }}{{/* end main */}}

@@ -1,0 +1,232 @@
+# =============================================================================
+#  个人网站 · Hugo + PaperMod
+#  说明：所有需要你替换的地方都用 yourname / 陈予安 标注，全局搜索即可改完。
+# =============================================================================
+
+# ---------- 基础信息 ----------
+# 用户主页仓库（yourname.github.io）用根路径 "/"；
+# 项目主页仓库（yourname/xxx）则写成 "https://yourname.github.io/xxx/"
+# CI 会用 --baseURL 覆盖，本地预览不受影响。
+baseURL: "https://yourname.github.io/"
+languageCode: "zh-cn"
+defaultContentLanguage: "zh"
+title: "陈予安 · Dev Portfolio"
+theme: "PaperMod"
+timeZone: "Asia/Shanghai"
+
+# ---------- 构建行为 ----------
+enableRobotsTXT: true
+enableEmoji: true
+enableGitInfo: false          # 打开后文章可显示最后更新时间（需 git 仓库有提交历史）
+hasCJKLanguage: true          # 中文按字统计阅读时长
+summaryLength: 140
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+pygmentsUseClasses: true
+
+pagination:
+  pagerSize: 8
+  path: page
+
+# 搜索依赖 home 输出 JSON，务必保留
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+  section:
+    - HTML
+    - RSS
+
+sitemap:
+  changefreq: weekly
+  priority: 0.5
+  filename: sitemap.xml
+
+# ---------- Markdown 渲染 ----------
+markup:
+  goldmark:
+    renderer:
+      unsafe: true            # 允许 md 里写 HTML（about 页的样式化模块需要）
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['\[', '\]'], ['$$', '$$']]
+          inline: [['\(', '\)']]
+  highlight:
+    noClasses: false
+    codeFences: true
+    guessSyntax: true
+    lineNos: false
+    style: "dracula"
+  tableOfContents:
+    startLevel: 2
+    endLevel: 4
+    ordered: false
+
+taxonomies:
+  category: categories
+  tag: tags
+  series: series
+
+# ---------- 导航菜单 ----------
+menu:
+  main:
+    - identifier: projects
+      name: 项目
+      url: /projects/
+      weight: 10
+    - identifier: posts
+      name: 随笔
+      url: /posts/
+      weight: 20
+    - identifier: about
+      name: 关于
+      url: /about/
+      weight: 30
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 40
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 50
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 60
+
+# ---------- 主题参数 ----------
+params:
+  env: production
+  title: "陈予安"
+  description: "陈予安的个人站点 —— 全栈开发、云原生与开源实践，记录项目与工程随笔。"
+  keywords:
+    - 全栈开发
+    - 云原生
+    - Golang
+    - TypeScript
+    - 开源
+    - 个人网站
+    - 技术博客
+  author: "陈予安"
+
+  # 社交分享时的默认封面（文章未单独指定 cover 时使用）
+  images: ["/images/og-cover.png"]
+
+  # 明暗主题：auto 跟随系统，也可写 light / dark；disableThemeToggle 为 false 时右上角有切换按钮
+  defaultTheme: auto
+  disableThemeToggle: false
+
+  DateFormat: "2006-01-02"
+  ShowReadingTime: true
+  ShowWordCount: true
+  ShowShareButtons: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true      # 代码块右上角复制按钮
+  ShowRssButtonInSectionTermList: true
+  UseHugoToc: true               # 用 Hugo 原生目录，支持折叠
+  disableSpecial1stPost: true
+  disableScrollToTop: false
+  hidemeta: false
+  hideSummary: false
+  showtoc: true
+  tocopen: false
+  comments: false
+  ShowFullTextinRSS: false
+
+  # 首页名片模式
+  profileMode:
+    enabled: true
+    title: "陈予安"
+    subtitle: "全栈开发者 · 云原生 / 前端工程化 / 开源爱好者\n写代码，也写代码背后的思考。"
+    imageUrl: "/images/avatar.png"
+    imageTitle: "avatar"
+    imageWidth: 160
+    imageHeight: 160
+    buttons:
+      - name: 项目
+        url: /projects/
+      - name: 随笔
+        url: /posts/
+      - name: 关于我
+        url: /about/
+
+  # 社交图标（name 取值见主题 layouts/partials/svg.html）
+  socialIcons:
+    - name: github
+      title: GitHub
+      url: "https://github.com/yourname"
+    - name: x
+      title: X / Twitter
+      url: "https://x.com/yourname"
+    - name: linkedin
+      title: LinkedIn
+      url: "https://www.linkedin.com/in/yourname"
+    - name: email
+      title: 邮箱
+      url: "mailto:hi@yourname.dev"
+    - name: rss
+      title: RSS
+      url: "/index.xml"
+
+  # 用于 Twitter Card 的站点账号（不是图标列表，两者独立）
+  social:
+    twitter: "@yourname"
+
+  # 文章封面（列表页保持纯文字，阅读页才展示大图）
+  cover:
+    hidden: false
+    hiddenInList: true
+    hiddenInSingle: false
+    linkFullImages: true
+
+  # 站点图标
+  assets:
+    disableHLJS: true
+    favicon: "/favicon.ico"
+    favicon16x16: "/favicon-16x16.png"
+    favicon32x32: "/favicon-32x32.png"
+    apple_touch_icon: "/apple-touch-icon.png"
+    safari_pinned_tab: "/safari-pinned-tab.svg"
+
+  # 结构化数据（SEO）
+  schema:
+    publisherType: "Person"
+    sameAs:
+      - "https://github.com/yourname"
+      - "https://x.com/yourname"
+      - "https://www.linkedin.com/in/yourname"
+
+  # 文章底部“编辑此页”
+  editPost:
+    URL: "https://github.com/yourname/yourname.github.io/edit/main/content"
+    Text: "在 GitHub 上改进此页"
+    appendFilePath: true
+
+  # 搜索（Fuse.js）
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    keys:
+      - title
+      - permalink
+      - summary
+      - content
+
+  # 首页要聚合的 section
+  mainSections:
+    - posts
+
+  # 页脚
+  footer:
+    hideCopyright: false
+    text: "[RSS](/index.xml) · [站点源码](https://github.com/yourname/yourname.github.io)"

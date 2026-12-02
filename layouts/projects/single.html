@@ -1,0 +1,77 @@
+{{- define "main" }}
+
+<article class="post-single project-single">
+  <header class="post-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- with .Params.description }}
+    <div class="post-description">{{ . }}</div>
+    {{- end }}
+  </header>
+
+  {{- with .Params.cover.image }}
+  <div class="project-hero">
+    <img src="{{ . | relURL }}" alt="{{ $.Title }} 封面" loading="eager">
+  </div>
+  {{- end }}
+
+  <div class="project-facts">
+    {{- with .Params.tech }}
+    <div class="project-facts__item">
+      <span class="project-facts__label">技术栈</span>
+      <ul class="tech-list tech-list--inline">
+        {{- range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </div>
+    {{- end }}
+    {{- with .Params.status }}
+    <div class="project-facts__item">
+      <span class="project-facts__label">状态</span>
+      <span class="project-facts__value">{{ . }}</span>
+    </div>
+    {{- end }}
+    {{- if not .Date.IsZero }}
+    <div class="project-facts__item">
+      <span class="project-facts__label">起始</span>
+      <span class="project-facts__value">{{ .Date.Format "2006-01" }}</span>
+    </div>
+    {{- end }}
+  </div>
+
+  {{- if or .Params.source .Params.demo }}
+  <div class="project-cta">
+    {{- with .Params.source }}
+    <a class="pc-btn pc-btn--primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">查看源码</a>
+    {{- end }}
+    {{- with .Params.demo }}
+    <a class="pc-btn" href="{{ . }}" target="_blank" rel="noopener noreferrer">在线演示</a>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  {{- if (.Param "ShowToc") }}
+  {{- partial "toc.html" . }}
+  {{- end }}
+
+  {{- if .Content }}
+  <div class="post-content">
+    {{- if not (.Param "disableAnchoredHeadings") }}
+    {{- partial "anchored_headings.html" .Content -}}
+    {{- else }}{{ .Content }}{{ end }}
+  </div>
+  {{- end }}
+
+  <footer class="post-footer">
+    {{- $tags := .Language.Params.Taxonomies.tag | default "tags" }}
+    <ul class="post-tags">
+      {{- range ($.GetTerms $tags) }}
+      <li><a href="{{ .Permalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+    {{- if (.Param "ShowPostNavLinks") }}
+    {{- partial "post_nav_links.html" . }}
+    {{- end }}
+  </footer>
+</article>
+
+{{- end }}{{/* end main */}}

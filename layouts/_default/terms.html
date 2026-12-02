@@ -1,0 +1,35 @@
+{{- /*
+  标签 / 分类总览页（覆盖主题默认的纯文本列表）
+  数据来自 Hugo 的 taxonomy，按字母排序，附带每个标签的文章数
+*/ -}}
+{{- define "main" }}
+
+{{- $terms := .Data.Terms.Alphabetical }}
+{{- $type := .Type }}
+
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <div class="post-description">{{ . }}</div>
+  {{- end }}
+</header>
+
+{{- with .Content }}
+<div class="post-content terms-intro">
+  {{- . }}
+</div>
+{{- end }}
+
+<div class="tag-cloud">
+  {{- range $terms }}
+  {{- $count := .Count }}
+  {{- with site.GetPage (printf "/%s/%s" $type .Name) }}
+  <a class="tag-pill" href="{{ .RelPermalink }}">
+    <span class="tag-pill__name">{{ .LinkTitle }}</span>
+    <span class="tag-pill__count">{{ $count }}</span>
+  </a>
+  {{- end }}
+  {{- end }}
+</div>
+
+{{- end }}{{/* end main */}}

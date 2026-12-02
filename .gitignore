@@ -1,0 +1,19 @@
+# Hugo 构建产物
+public/
+resources/
+.hugo_build.lock
+
+# 本地工具（Hugo 便携版、临时脚本等）
+.tools/
+*.zip
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# 依赖
+node_modules/

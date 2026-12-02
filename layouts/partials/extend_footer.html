@@ -1,0 +1,24 @@
+{{- /* 全站 </body> 前追加内容：阅读进度条 */ -}}
+
+{{- if and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") }}
+<div class="reading-progress" aria-hidden="true"><span id="reading-bar"></span></div>
+<script>
+  (function () {
+    var bar = document.getElementById("reading-bar");
+    if (!bar) return;
+    var ticking = false;
+    function update() {
+      var doc = document.documentElement;
+      var total = doc.scrollHeight - doc.clientHeight;
+      var ratio = total > 0 ? doc.scrollTop / total : 0;
+      bar.style.transform = "scaleX(" + Math.min(ratio, 1) + ")";
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  })();
+</script>
+{{- end }}
