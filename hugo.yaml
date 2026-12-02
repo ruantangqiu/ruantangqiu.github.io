@@ -1,6 +1,6 @@
 # =============================================================================
 #  个人网站 · Hugo + PaperMod
-#  说明：所有需要你替换的地方都用 ruantangqiu / 陈予安 标注，全局搜索即可改完。
+#  说明：所有需要你替换的地方都用 ruantangqiu / 阮唐丘 标注，全局搜索即可改完。
 # =============================================================================
 
 # ---------- 基础信息 ----------
@@ -10,7 +10,7 @@
 baseURL: "https://ruantangqiu.github.io/"
 languageCode: "zh-cn"
 defaultContentLanguage: "zh"
-title: "陈予安 · Dev Portfolio"
+title: "阮唐丘 · Dev Portfolio"
 theme: "PaperMod"
 timeZone: "Asia/Shanghai"
 
@@ -102,8 +102,8 @@ menu:
 # ---------- 主题参数 ----------
 params:
   env: production
-  title: "陈予安"
-  description: "陈予安的个人站点 —— 全栈开发、云原生与开源实践，记录项目与工程随笔。"
+  title: "阮唐丘"
+  description: "阮唐丘的个人站点 —— 全栈开发、云原生与开源实践，记录项目与工程随笔。"
   keywords:
     - 全栈开发
     - 云原生
@@ -112,7 +112,7 @@ params:
     - 开源
     - 个人网站
     - 技术博客
-  author: "陈予安"
+  author: "阮唐丘"
 
   # 社交分享时的默认封面（文章未单独指定 cover 时使用）
   images: ["/images/og-cover.png"]
@@ -167,7 +167,7 @@ params:
   # 首页名片模式
   profileMode:
     enabled: true
-    title: "陈予安"
+    title: "阮唐丘"
     subtitle: "全栈开发者 · 云原生 / 前端工程化 / 开源爱好者\n写代码，也写代码背后的思考。"
     imageUrl: "/images/avatar.png"
     imageTitle: "avatar"

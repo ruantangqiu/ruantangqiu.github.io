@@ -2,7 +2,7 @@
 title: "关于我"
 url: "/about/"
 layout: "about"
-summary: "关于陈予安 —— 全栈开发者，关注云原生与开发者体验。"
+summary: "关于阮唐丘 —— 全栈开发者，关注云原生与开发者体验。"
 hidemeta: true
 ShowReadingTime: false
 ShowWordCount: false
@@ -14,7 +14,7 @@ comments: false
 
 <div class="about-hero">
   <div class="about-hero__text">
-    <p class="about-hello">Hi，我是陈予安 👋</p>
+    <p class="about-hello">Hi，我是阮唐丘 👋</p>
     <p class="about-lead">
       一名全栈开发者，目前主要在做 <strong>云原生基础设施</strong> 与 <strong>前端工程化</strong> 相关的工作。
       喜欢把复杂的东西拆成可维护的小块，也喜欢把重复的事交给脚本和工具。
